@@ -1,18 +1,18 @@
-# 1Alexander AI Visibility Tracker
+# Watchfire by 1Alexander
 
-A remote [Model Context Protocol](https://modelcontextprotocol.io) server for the [1Alexander AI Visibility Tracker](https://1alexander.ai/ai-visibility-tracker/mcp) (pronounced "One Alexander", also written "One Alexander" or "1 Alexander"). AI assistants can connect over Streamable HTTP, sign in with OAuth, and explore how AI answers mention your brand, cite sources, and recommend competitors.
+A remote [Model Context Protocol](https://modelcontextprotocol.io) server for [Watchfire by 1Alexander](https://1alexander.ai/watchfire/mcp) (1Alexander is pronounced "One Alexander", also written "One Alexander" or "1 Alexander"). AI assistants can connect over Streamable HTTP, sign in with OAuth, and explore how AI answers mention your brand, cite sources, and recommend competitors.
 
-This repository is the public listing and install docs for the hosted server. It is not the tracker application source.
+This repository is the public listing and install docs for the hosted server. It is not the Watchfire application source.
 
 ## Connect with OAuth
 
-- **Endpoint:** `https://1alexander.ai/ai-visibility-tracker/api/mcp`
+- **Endpoint:** `https://1alexander.ai/watchfire/api/mcp`
 - **Transport:** remote, stateless Streamable HTTP. Send JSON-RPC with `POST`. This is not a stdio server.
 - **Authentication:** OAuth 2.1 with dynamic client registration. Sign in to 1Alexander with your email code, choose a workspace, and approve access.
 
-Clients that support custom headers can also connect with a workspace API key. Create or manage keys under [Integrations](https://1alexander.ai/ai-visibility-tracker/app/integrations). Send the key as `Authorization: Bearer 1at_…`. Do not put credentials in the URL.
+Clients that support custom headers can also connect with a workspace API key. Create or manage keys under [Integrations](https://1alexander.ai/watchfire/app/integrations). Send the key as `Authorization: Bearer 1at_…`. Do not put credentials in the URL.
 
-Registry manifest: [https://1alexander.ai/ai-visibility-tracker/server.json](https://1alexander.ai/ai-visibility-tracker/server.json)
+Registry manifest: [https://1alexander.ai/watchfire/server.json](https://1alexander.ai/watchfire/server.json)
 
 ## Client setup
 
@@ -37,9 +37,9 @@ Copy the server entry from the repository’s [`.mcp.json`](.mcp.json) into `~/.
 ```json
 {
   "mcpServers": {
-    "1alexander-ai-visibility-tracker": {
+    "watchfire": {
       "type": "http",
-      "url": "https://1alexander.ai/ai-visibility-tracker/api/mcp"
+      "url": "https://1alexander.ai/watchfire/api/mcp"
     }
   }
 }
@@ -53,9 +53,9 @@ Add a remote MCP server using Streamable HTTP and the server URL above. Choose O
 {
   "mcpServers": {
     "1Alexander": {
-      "url": "https://1alexander.ai/ai-visibility-tracker/api/mcp",
+      "url": "https://1alexander.ai/watchfire/api/mcp",
       "headers": {
-        "Authorization": "Bearer ${env:TRACKER_MCP_KEY}"
+        "Authorization": "Bearer ${env:WATCHFIRE_MCP_KEY}"
       }
     }
   }
@@ -94,12 +94,12 @@ The `check_prompt` tool accepts an active tracked prompt and its exact brand nam
 
 ## Support
 
-- [MCP documentation](https://1alexander.ai/ai-visibility-tracker/mcp)
-- [1Alexander AI Visibility Tracker](https://1alexander.ai/ai-visibility-tracker)
+- [MCP documentation](https://1alexander.ai/watchfire/mcp)
+- [Watchfire by 1Alexander](https://1alexander.ai/watchfire)
 - [1Alexander](https://1alexander.ai/)
-- [Privacy policy](https://1alexander.ai/ai-visibility-tracker/privacy)
+- [Privacy policy](https://1alexander.ai/watchfire/privacy)
 - Email [support@1alexander.ai](mailto:support@1alexander.ai) for help connecting or revoking access
 
 ## Marketplace listings
 
-`lhm.plugin.json` is the LobeHub Market manifest for 1Alexander. After a tool change, regenerate it with `lhm plugin init --url https://1alexander.ai/ai-visibility-tracker/api/mcp` and publish it with `lhm plugin update`.
+`lhm.plugin.json` is the LobeHub Market manifest for 1Alexander. After a tool change, regenerate it with `lhm plugin init --url https://1alexander.ai/watchfire/api/mcp` and publish it with `lhm plugin update`.

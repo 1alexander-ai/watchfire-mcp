@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "1alexander-ai-visibility-tracker": {
+    "watchfire": {
       "type": "http",
-      "url": "https://1alexander.ai/ai-visibility-tracker/api/mcp"
+      "url": "https://1alexander.ai/watchfire/api/mcp"
     }
   }
 }
