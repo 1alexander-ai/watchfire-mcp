@@ -1,13 +1,13 @@
 {
-  "name": "1alexander-ai-visibility-tracker",
-  "displayName": "1Alexander AI Visibility Tracker",
-  "description": "Connect to the 1Alexander (One Alexander) AI Visibility Tracker remote MCP server to track brand mentions, citations, and competitor gaps across AI answers.",
+  "name": "watchfire",
+  "displayName": "Watchfire by 1Alexander",
+  "description": "Connect to the Watchfire by 1Alexander (One Alexander) remote MCP server to track brand mentions, citations, and competitor gaps across AI answers.",
   "version": "1.0.0",
   "author": { "name": "1Alexander", "email": "support@1alexander.ai", "url": "https://1alexander.ai" },
-  "homepage": "https://1alexander.ai/ai-visibility-tracker/mcp",
-  "repository": "https://github.com/1alexander-ai/ai-visibility-tracker-mcp",
+  "homepage": "https://1alexander.ai/watchfire/mcp",
+  "repository": "https://github.com/1alexander-ai/watchfire-mcp",
   "license": "MIT",
-  "keywords": ["ai-visibility", "aeo", "geo", "brand-monitoring", "chatgpt", "citations", "mcp", "1alexander"],
+  "keywords": ["watchfire", "aeo", "geo", "brand-monitoring", "chatgpt", "citations", "mcp", "1alexander"],
   "logo": "assets/logo-400.png",
   "mcpServers": "./.mcp.json"
 }

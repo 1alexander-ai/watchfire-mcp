@@ -1,15 +1,15 @@
 {
-  "identifier": "1alexander-ai-ai-visibility-tracker-mcp",
-  "name": "1Alexander AI Visibility Tracker",
+  "identifier": "1alexander-ai-watchfire-mcp",
+  "name": "Watchfire by 1Alexander",
   "version": "1.0.1",
   "description": "Tracks whether ChatGPT, Gemini and Perplexity mention or cite your brand for the buyer questions you choose, and saves each answer with named brands and cited URLs. 17 MCP tools. Free plan: 1 brand, 6 prompts, weekly checks; Pro $49/month.",
   "author": "1Alexander",
   "authorUrl": "https://1alexander.ai",
-  "homepage": "https://1alexander.ai/ai-visibility-tracker/mcp",
-  "icon": "https://1alexander.ai/ai-visibility-tracker/mcp/icon.png",
+  "homepage": "https://1alexander.ai/watchfire/mcp",
+  "icon": "https://1alexander.ai/watchfire/mcp/icon.png",
   "category": "business",
   "tags": [
-    "ai-visibility",
+    "watchfire",
     "seo",
     "geo",
     "aeo",
@@ -19,7 +19,7 @@
     "perplexity",
     "gemini"
   ],
-  "cloudEndpoint": "https://1alexander.ai/ai-visibility-tracker/api/mcp",
+  "cloudEndpoint": "https://1alexander.ai/watchfire/api/mcp",
   "tools": [
     {
       "name": "check_prompt",
