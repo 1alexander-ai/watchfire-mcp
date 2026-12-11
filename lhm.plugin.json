@@ -2,7 +2,7 @@
   "identifier": "1alexander-ai-watchfire-mcp",
   "name": "Watchfire by 1Alexander",
   "version": "1.0.1",
-  "description": "Tracks whether ChatGPT, Gemini and Perplexity mention or cite your brand for the buyer questions you choose, and saves each answer with named brands and cited URLs. 17 MCP tools. Free plan: 1 brand, 6 prompts, weekly checks; Pro $49/month.",
+  "description": "Tracks whether ChatGPT, Gemini and Perplexity mention or cite your brand for the buyer questions you choose, and saves each answer with named brands and cited URLs. 57 MCP tools. Free plan: 1 brand, 6 prompts, weekly checks; Pro $99/month.",
   "author": "1Alexander",
   "authorUrl": "https://1alexander.ai",
   "homepage": "https://1alexander.ai/watchfire/mcp",
@@ -19,7 +19,7 @@
     "perplexity",
     "gemini"
   ],
-  "cloudEndpoint": "https://1alexander.ai/watchfire/api/mcp",
+  "cloudEndpoint": "https://1alexander.ai/watchfire/mcp",
   "tools": [
     {
       "name": "check_prompt",
@@ -50,10 +50,10 @@
         "required": [
           "prompt",
           "brand"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -72,7 +72,6 @@
             "type": "string"
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -122,10 +121,10 @@
             "minimum": 1,
             "maximum": 100
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -159,7 +158,6 @@
             "maximum": 9007199254740991
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -203,10 +201,10 @@
             "minimum": 1,
             "maximum": 100
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -240,7 +238,6 @@
             "maximum": 9007199254740991
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -295,10 +292,10 @@
         },
         "required": [
           "text"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -350,7 +347,8 @@
                 "type": "string",
                 "enum": [
                   "weekly",
-                  "daily"
+                  "daily",
+                  "monthly"
                 ]
               }
             },
@@ -362,7 +360,6 @@
             "additionalProperties": false
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -388,7 +385,7 @@
     {
       "name": "get_visibility",
       "title": "View AI visibility trends",
-      "description": "Summarize unbranded visibility and brand knowledge from saved answers. Return weekly mention rates, ranking, changes where prompt coverage matches, and share of voice by engine and overall.",
+      "description": "Summarize non-branded visibility and brand knowledge from saved answers. Return weekly mention rates, ranking, changes where prompt coverage matches, and share of voice by engine and overall.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -406,6 +403,7 @@
               "gemini",
               "perplexity",
               "google_aio",
+              "google_ai_mode",
               "grok"
             ]
           },
@@ -416,10 +414,10 @@
             "minimum": 1,
             "maximum": 52
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -441,9 +439,33 @@
             "type": "array",
             "items": {
               "type": "object",
-              "propertyNames": {
-                "type": "string"
+              "properties": {
+                "ai_visibility_score": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ai_visibility_score_per_answer": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "top_1_mention_rate": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "top_3_mention_rate": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
               },
+              "required": [
+                "ai_visibility_score",
+                "ai_visibility_score_per_answer",
+                "top_1_mention_rate",
+                "top_3_mention_rate"
+              ],
               "additionalProperties": {}
             }
           },
@@ -451,10 +473,49 @@
             "type": "array",
             "items": {
               "type": "object",
-              "propertyNames": {
-                "type": "string"
+              "properties": {
+                "prompt_id": {
+                  "type": "string"
+                },
+                "weeks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ai_visibility_score": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "ai_visibility_score_per_answer": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "top_1_mention_rate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "top_3_mention_rate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "ai_visibility_score",
+                      "ai_visibility_score_per_answer",
+                      "top_1_mention_rate",
+                      "top_3_mention_rate"
+                    ],
+                    "additionalProperties": {}
+                  }
+                }
               },
-              "additionalProperties": {}
+              "required": [
+                "weeks"
+              ],
+              "additionalProperties": false
             }
           },
           "share_of_voice": {
@@ -631,7 +692,8 @@
                 "type": "string",
                 "enum": [
                   "weekly",
-                  "daily"
+                  "daily",
+                  "monthly"
                 ]
               }
             },
@@ -643,7 +705,6 @@
             "additionalProperties": false
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -687,6 +748,7 @@
               "gemini",
               "perplexity",
               "google_aio",
+              "google_ai_mode",
               "grok"
             ]
           },
@@ -704,10 +766,10 @@
             "minimum": 1,
             "maximum": 100
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -741,7 +803,6 @@
             "maximum": 9007199254740991
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -797,10 +858,10 @@
             "minimum": 1,
             "maximum": 100
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -834,7 +895,6 @@
             "maximum": 9007199254740991
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -863,10 +923,10 @@
       "description": "Read plan, capacity, cadence and activity. No quota cost.",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "properties": {}
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -886,13 +946,33 @@
           },
           "account": {
             "type": "object",
-            "propertyNames": {
-              "type": "string"
+            "properties": {
+              "workspace": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "email": {
+                "type": "string"
+              }
             },
+            "required": [
+              "workspace"
+            ],
             "additionalProperties": {}
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -921,10 +1001,10 @@
       "description": "List engines and plan cadence.",
       "inputSchema": {
         "type": "object",
-        "properties": {},
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        "properties": {}
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -956,7 +1036,6 @@
             "type": "string"
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -1012,10 +1091,10 @@
         "required": [
           "name",
           "primary_domain"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -1061,7 +1140,8 @@
                 "type": "string",
                 "enum": [
                   "weekly",
-                  "daily"
+                  "daily",
+                  "monthly"
                 ]
               }
             },
@@ -1073,7 +1153,6 @@
             "additionalProperties": false
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -1147,10 +1226,10 @@
               "null"
             ]
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -1191,7 +1270,8 @@
                 "type": "string",
                 "enum": [
                   "weekly",
-                  "daily"
+                  "daily",
+                  "monthly"
                 ]
               }
             },
@@ -1203,7 +1283,6 @@
             "additionalProperties": false
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -1262,10 +1341,10 @@
         "required": [
           "prompt_ids",
           "action"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -1304,7 +1383,6 @@
             "maximum": 9007199254740991
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -1330,7 +1408,7 @@
     {
       "name": "suggest_prompts",
       "title": "Suggest prompts",
-      "description": "Generate template prompt suggestions without running model calls or using tracked prompt slots. Adapt them and confirm wording with the user before adding.",
+      "description": "Generate template prompt suggestions without model calls or tracked prompt slots. Optionally save them to a brand’s Suggested prompts queue with mcp:write.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1357,6 +1435,12 @@
             "minLength": 1,
             "maxLength": 100,
             "description": "Buyers the questions should address."
+          },
+          "save_to_brand_id": {
+            "description": "Save to this brand UUID for review. Requires mcp:write.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
           }
         },
         "required": [
@@ -1364,10 +1448,10 @@
           "sells",
           "market",
           "audience"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -1393,13 +1477,17 @@
           },
           "guidance": {
             "type": "string"
+          },
+          "queued": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false
@@ -1445,10 +1533,10 @@
             "minimum": 1,
             "maximum": 100
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -1482,7 +1570,6 @@
             "maximum": 9007199254740991
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -1532,10 +1619,10 @@
         },
         "required": [
           "name"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -1566,7 +1653,6 @@
             "maximum": 9007199254740991
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -1605,10 +1691,10 @@
         },
         "required": [
           "competitor_id"
-        ],
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        ]
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -1632,7 +1718,6 @@
             "maximum": 9007199254740991
           }
         },
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false
       },
       "annotations": {
@@ -1682,6 +1767,7 @@
               "gemini",
               "perplexity",
               "google_aio",
+              "google_ai_mode",
               "grok"
             ]
           },
@@ -1720,10 +1806,10 @@
             "minimum": 1,
             "maximum": 100
           }
-        },
-        "$schema": "http://json-schema.org/draft-07/schema#"
+        }
       },
       "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {
           "status": {
@@ -1757,7 +1843,3582 @@
             "maximum": 9007199254740991
           }
         },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_source_domains",
+      "title": "Source domains",
+      "description": "List source domains across eligible saved answers. Includes pagination and optional brand selection. Source reports require Pro.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_source_urls",
+      "title": "Source URLs",
+      "description": "List source urls across eligible saved answers. Includes pagination and optional brand selection. Source reports require Pro.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_fan_outs",
+      "title": "Observed query fan-outs",
+      "description": "List observed query fan-outs across eligible saved answers. Includes pagination and optional brand selection.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_competitor",
+      "title": "Get competitor detail",
+      "description": "Look up a configured or discovered competitor by ID, including its domain, aliases, exclusion state and mention count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "competitor_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Competitor ID returned by list_competitors."
+          },
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          }
+        },
+        "required": [
+          "competitor_id"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "competitor": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_metrics_over_time",
+      "title": "Get metrics over time",
+      "description": "Read workspace visibility metrics in UTC day, week or month buckets. Optionally filter by brand and inclusive dates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "granularity": {
+            "default": "week",
+            "description": "UTC time bucket.",
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          },
+          "from": {
+            "description": "Inclusive start date in UTC.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "to": {
+            "description": "Inclusive end date in UTC.",
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_annotations",
+      "title": "List chart annotations",
+      "description": "Read saved chart annotations for a Pro workspace brand.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_annotation",
+      "title": "Create a chart annotation",
+      "description": "Add a dated note to a Pro workspace brand’s charts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "description": "Date to annotate."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Annotation text."
+          },
+          "category": {
+            "description": "Optional category such as Campaign.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "date",
+          "label"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "annotation": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:write"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_csv_export",
+      "title": "Get CSV export link",
+      "description": "Build a scoped REST CSV URL. The caller must supply its workspace bearer credential in the Authorization header.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "resource": {
+            "type": "string",
+            "enum": [
+              "brands",
+              "prompts",
+              "runs",
+              "answers",
+              "metrics",
+              "competitors",
+              "sources/domains",
+              "sources/urls",
+              "geo-audits",
+              "fan-outs"
+            ],
+            "description": "REST resource to export."
+          }
+        },
+        "required": [
+          "resource"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_webhooks",
+      "title": "List webhook endpoints",
+      "description": "List workspace webhook origins, event subscriptions and status. Full endpoint paths and signing secrets stay in workspace administration.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_runs",
+      "title": "List check runs",
+      "description": "List saved workspace check runs in the plan history window.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_answers",
+      "title": "List stored answers",
+      "description": "List eligible saved answers. Include a short excerpt on request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "prompt_id": {
+            "description": "Filter to this tracked prompt ID.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "include_excerpt": {
+            "default": false,
+            "description": "Include up to 300 characters from the saved answer.",
+            "type": "boolean"
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_mentions",
+      "title": "List answer mentions",
+      "description": "List saved mentions in eligible brand answers. Optionally filter to one competitor.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "competitor_id": {
+            "description": "Filter to this competitor ID.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_geo_audits",
+      "title": "List stored GEO audits",
+      "description": "List previously completed workspace GEO audits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_geo_audit",
+      "title": "Get stored GEO audit",
+      "description": "Read a saved audit’s target, scores, page count and regression flag.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "audit_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Audit ID from list_geo_audits."
+          },
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          }
+        },
+        "required": [
+          "audit_id"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "audit": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_recommendations",
+      "title": "List saved recommendations",
+      "description": "List stored recommendation artifacts for a Pro brand.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_recommendation",
+      "title": "Get saved recommendation",
+      "description": "Read a stored recommendation and its evidence for a Pro brand.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "artifact_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Recommendation ID from list_recommendations."
+          }
+        },
+        "required": [
+          "artifact_id"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_tags",
+      "title": "List prompt tags",
+      "description": "List saved tag assignments on tracked prompts for a brand.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_team_members",
+      "title": "List team members",
+      "description": "List workspace member identities, roles and project assignments. Requires OAuth.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_team_invitations",
+      "title": "List pending team invitations",
+      "description": "List unexpired pending invitations. Requires owner or admin OAuth.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_local_businesses",
+      "title": "List cited local businesses",
+      "description": "List grouped local businesses from eligible saved answers for a Pro brand.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_suggested_prompts",
+      "title": "List pending prompt suggestions",
+      "description": "List pending suggestions already saved for a brand.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_cited_url_details",
+      "title": "Get cited URL details",
+      "description": "Summarize a cited URL across saved answers for a Pro brand.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "Cited HTTP or HTTPS URL."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "occurrence_count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "engines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prompt_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_cited_url_occurrences",
+      "title": "List cited URL occurrences",
+      "description": "List saved answers that cite a URL for a Pro brand, with prompt, engine and date.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "Cited HTTP or HTTPS URL."
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "update_prompt_tags",
+      "title": "Replace prompt tags",
+      "description": "Replace all saved tags on a prompt. Pass an empty array to clear them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Tracked prompt ID."
+          },
+          "tags": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "description": "Up to five tags of 80 characters each."
+          }
+        },
+        "required": [
+          "prompt_id",
+          "tags"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "prompt_id": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:write"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "accept_suggested_prompts",
+      "title": "Accept prompt suggestions",
+      "description": "Add pending suggestions to tracked prompts. Reports each outcome, including cap_reached. Requires OAuth.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "suggestion_ids": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "description": "Pending suggestion IDs from list_suggested_prompts."
+          }
+        },
+        "required": [
+          "suggestion_ids"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "outcomes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:write"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "reject_suggested_prompts",
+      "title": "Reject prompt suggestions",
+      "description": "Dismiss pending prompt suggestions. Requires OAuth.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "suggestion_ids": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "description": "Pending suggestion IDs from list_suggested_prompts."
+          }
+        },
+        "required": [
+          "suggestion_ids"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rejected": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:write"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "update_recommendation",
+      "title": "Update recommendation status",
+      "description": "Change a saved Pro recommendation’s status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "artifact_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Recommendation ID from list_recommendations."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_progress",
+              "done",
+              "archived"
+            ],
+            "description": "New recommendation status."
+          }
+        },
+        "required": [
+          "artifact_id",
+          "status"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:write"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "update_annotation",
+      "title": "Update chart annotation",
+      "description": "Replace the date, label and optional category on a manual Pro chart annotation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "annotation_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Annotation ID from list_annotations."
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "description": "Date to annotate."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Annotation text."
+          },
+          "category": {
+            "description": "Optional annotation category. Omit to clear it.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "annotation_id",
+          "date",
+          "label"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "annotation": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:write"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "delete_annotation",
+      "title": "Delete chart annotation",
+      "description": "Delete a manual Pro chart annotation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "annotation_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Annotation ID from list_annotations."
+          }
+        },
+        "required": [
+          "annotation_id"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "annotation_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:write"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_cited_url_content",
+      "title": "Get cached cited URL content",
+      "description": "Read cached visible text for a cited URL on a Pro brand.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "Cited HTTP or HTTPS URL."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "cached": {
+            "type": "boolean"
+          },
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "truncated": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "fetched_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_geo_audit_findings",
+      "title": "List GEO audit findings",
+      "description": "List saved page and site-wide findings from one GEO audit run.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "audit_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Audit ID from list_geo_audits."
+          }
+        },
+        "required": [
+          "audit_id"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "compare_geo_audit_runs",
+      "title": "Compare GEO audit runs",
+      "description": "Compare scores and changed check statuses between two saved GEO audits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "before": {
+            "description": "Baseline audit ID from list_geo_audits. Required.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "after": {
+            "description": "Later audit ID from list_geo_audits. Required.",
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "overall": {
+            "type": "object",
+            "properties": {
+              "before": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "after": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "delta": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "before",
+              "after",
+              "delta"
+            ],
+            "additionalProperties": false
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "before": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "after": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "delta": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "category": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "before",
+                "after",
+                "delta",
+                "category"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_answer",
+      "title": "Get stored answer",
+      "description": "Read one eligible saved answer with an optional short excerpt.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "answer_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Answer ID from list_answers."
+          },
+          "include_excerpt": {
+            "default": false,
+            "description": "Include up to 300 characters from the saved answer.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "answer_id"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_declined_answers",
+      "title": "Get declined answers report",
+      "description": "Summarize attempted and declined answers in a brand’s plan history window.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "attempted": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "declined": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "rate": {
+            "type": "number"
+          },
+          "byEngine": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "byReason": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "topPrompts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_url_lists",
+      "title": "List source URL lists",
+      "description": "List saved URL lists for a Pro brand.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_mentions_by_citing_domain",
+      "title": "Get mentions by citing domain",
+      "description": "List saved answers and their mentions for a citing hostname or HTTP(S) URL, matched by exact normalized hostname. Requires Pro.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "domain": {
+            "type": "string",
+            "description": "Citing hostname or full HTTP(S) URL."
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_top_sources",
+      "title": "Get top cited sources",
+      "description": "Rank cited domains by the share of eligible saved answers citing them, with distinct URL counts, top engines and the answer window. Requires Pro.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "responses": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "citing_responses": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "window": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "end": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "days": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "days"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_ai_model_position_distribution",
+      "title": "Get AI model position distribution",
+      "description": "Return Models position buckets by engine and the window covered by the eligible saved answers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "engine": {
+                  "type": "string"
+                },
+                "buckets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "count": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "count"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "engine",
+                "buckets"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "window": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "end": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "days": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "days"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_ai_overview_results",
+      "title": "Get Google AI Overview results",
+      "description": "List eligible saved Google AI Overview checks and whether an overview was shown. Requires Pro.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brand_id": {
+            "description": "Workspace brand ID, exact name, or domain.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of results to skip.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of results to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "include_excerpt": {
+            "default": false,
+            "description": "Include up to 300 characters from the saved answer.",
+            "type": "boolean"
+          }
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "shown": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "checked": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "rate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp:read"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_locales",
+      "title": "List tracking locales",
+      "description": "List supported countries and languages from the tracked-prompt market catalog.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "info_url": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
         "additionalProperties": false
       },
       "annotations": {
