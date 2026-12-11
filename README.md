@@ -6,7 +6,7 @@ This repository is the public listing and install docs for the hosted server. It
 
 ## Connect with OAuth
 
-- **Endpoint:** `https://1alexander.ai/watchfire/api/mcp`
+- **Endpoint:** `https://1alexander.ai/watchfire/mcp`
 - **Transport:** remote, stateless Streamable HTTP. Send JSON-RPC with `POST`. This is not a stdio server.
 - **Authentication:** OAuth 2.1 with dynamic client registration. Sign in to 1Alexander with your email code, choose a workspace, and approve access.
 
@@ -39,7 +39,7 @@ Copy the server entry from the repository’s [`.mcp.json`](.mcp.json) into `~/.
   "mcpServers": {
     "watchfire": {
       "type": "http",
-      "url": "https://1alexander.ai/watchfire/api/mcp"
+      "url": "https://1alexander.ai/watchfire/mcp"
     }
   }
 }
@@ -53,7 +53,7 @@ Add a remote MCP server using Streamable HTTP and the server URL above. Choose O
 {
   "mcpServers": {
     "1Alexander": {
-      "url": "https://1alexander.ai/watchfire/api/mcp",
+      "url": "https://1alexander.ai/watchfire/mcp",
       "headers": {
         "Authorization": "Bearer ${env:WATCHFIRE_MCP_KEY}"
       }
@@ -64,27 +64,67 @@ Add a remote MCP server using Streamable HTTP and the server URL above. Choose O
 
 ## Tools
 
-The server provides 17 tools. Access to `check_prompt`, `get_citations`, and `competitor_gap` depends on workspace eligibility.
+The server provides 57 tools. Free workspaces get the core tools. Source reports, cited-URL tools, recommendations and other Pro tools require a Pro plan ($99/month). Tools that change settings need OAuth with write access.
 
 | Tool | What it does |
 | --- | --- |
+| `check_prompt` | Queue a ChatGPT re-run of an active tracked prompt by exact brand name. Queues only when live checks are available and returns the request status. Workspace re-run and spend limits apply. |
+| `list_prompts` | Use list_brands to find brand_id. List tracked prompts in your connected workspace, optionally restricted to a brand. Includes inactive prompts that count toward plan capacity. |
+| `list_brands` | List brands in your connected workspace with brand IDs, domains and tracked prompt counts, including inactive prompts. |
+| `add_prompt` | Use list_brands to find brand_id. Add a tracked prompt (commercial by default) to a brand in your workspace. Use type branded for a question that names the brand. Inactive prompts count toward workspace prompt capacity. |
+| `get_visibility` | Summarize non-branded visibility and brand knowledge from saved answers. Return weekly mention rates, ranking, changes where prompt coverage matches, and share of voice by engine and overall. |
+| `get_citations` | Return cited URLs, domains, titles and occurrence counts from persisted successful answers in your organization, ordered by count. |
+| `competitor_gap` | Find persisted answers where a recognized competitor is mentioned and your brand is absent. Optionally filter by competitor name. |
 | `get_account` | Read plan, capacity, cadence and activity. No quota cost. |
 | `list_engines` | List engines and plan cadence. |
-| `list_brands` | List workspace brands with IDs, domains and tracked prompt counts, including inactive prompts. |
-| `create_brand` | Create a workspace brand. |
+| `create_brand` | Create a brand in the connected workspace, subject to workspace limits. |
 | `update_brand` | Update a workspace brand by ID, name or domain. |
-| `list_prompts` | List tracked prompts, optionally for one brand. Inactive prompts count toward plan capacity. |
-| `add_prompt` | Add a tracked prompt (commercial by default). Use type `branded` for a question that names the brand. |
-| `update_prompts` | Pause, resume or delete prompts. Delete requires `confirm: true`; otherwise the tool returns a preview. Paused prompts still use capacity; deleted prompts free it. |
-| `suggest_prompts` | Generate suggestions from templates without calling a model or saving prompts. Adapt them and confirm wording before `add_prompt`. |
-| `get_prompt_answers` | Read stored answers, named brands and citations. Default `detail` is `compact`. This tool reads from saved results. |
-| `get_visibility` | Summarize unbranded visibility and brand knowledge from saved weekly results. |
-| `list_competitors` | List manually tracked competitors for a brand. |
-| `add_competitor` | Track a competitor for a brand. |
-| `remove_competitor` | Remove a tracked competitor. Stored answer evidence is kept. |
-| `get_citations` | List cited URLs, domains, titles and occurrence counts from saved successful answers. |
-| `competitor_gap` | Find saved answers that mention a recognized competitor and omit your brand. |
-| `check_prompt` | Queue a ChatGPT re-run of an active tracked prompt using its exact brand name. Uses shared re-run and spend limits and returns queue status. |
+| `update_prompts` | Pause, resume or delete prompts. Delete requires confirm:true; otherwise returns the proposed deletions. Paused prompts consume capacity; deleted prompts free it. |
+| `suggest_prompts` | Generate template prompt suggestions without model calls or tracked prompt slots. Optionally save them to a brand’s Suggested prompts queue with mcp:write. |
+| `list_competitors` | List only competitors manually tracked in the workspace for the selected brand. Brands merely mentioned in answers or shown on the Overview leaderboard are excluded. |
+| `add_competitor` | Track a competitor for a brand in the connected workspace, subject to workspace limits. |
+| `remove_competitor` | Remove a tracked competitor while retaining stored answer evidence. |
+| `get_prompt_answers` | Read stored answers with named brands, deduplicated citations and answer text up to 4,000 characters by default. The truncated flag indicates clipped text. Set detail to full for complete text, stored citation rows and official citation annotations. Use list_engines to see which engines are available in the workspace. This tool never runs a model. |
+| `list_source_domains` | List source domains across eligible saved answers. Includes pagination and optional brand selection. Source reports require Pro. |
+| `list_source_urls` | List source urls across eligible saved answers. Includes pagination and optional brand selection. Source reports require Pro. |
+| `list_fan_outs` | List observed query fan-outs across eligible saved answers. Includes pagination and optional brand selection. |
+| `get_competitor` | Look up a configured or discovered competitor by ID, including its domain, aliases, exclusion state and mention count. |
+| `get_metrics_over_time` | Read workspace visibility metrics in UTC day, week or month buckets. Optionally filter by brand and inclusive dates. |
+| `list_annotations` | Read saved chart annotations for a Pro workspace brand. |
+| `create_annotation` | Add a dated note to a Pro workspace brand’s charts. |
+| `get_csv_export` | Build a scoped REST CSV URL. The caller must supply its workspace bearer credential in the Authorization header. |
+| `list_webhooks` | List workspace webhook origins, event subscriptions and status. Full endpoint paths and signing secrets stay in workspace administration. |
+| `list_runs` | List saved workspace check runs in the plan history window. |
+| `list_answers` | List eligible saved answers. Include a short excerpt on request. |
+| `list_mentions` | List saved mentions in eligible brand answers. Optionally filter to one competitor. |
+| `list_geo_audits` | List previously completed workspace GEO audits. |
+| `get_geo_audit` | Read a saved audit’s target, scores, page count and regression flag. |
+| `list_recommendations` | List stored recommendation artifacts for a Pro brand. |
+| `get_recommendation` | Read a stored recommendation and its evidence for a Pro brand. |
+| `list_tags` | List saved tag assignments on tracked prompts for a brand. |
+| `list_team_members` | List workspace member identities, roles and project assignments. Requires OAuth. |
+| `list_team_invitations` | List unexpired pending invitations. Requires owner or admin OAuth. |
+| `list_local_businesses` | List grouped local businesses from eligible saved answers for a Pro brand. |
+| `list_suggested_prompts` | List pending suggestions already saved for a brand. |
+| `get_cited_url_details` | Summarize a cited URL across saved answers for a Pro brand. |
+| `list_cited_url_occurrences` | List saved answers that cite a URL for a Pro brand, with prompt, engine and date. |
+| `update_prompt_tags` | Replace all saved tags on a prompt. Pass an empty array to clear them. |
+| `accept_suggested_prompts` | Add pending suggestions to tracked prompts. Reports each outcome, including cap_reached. Requires OAuth. |
+| `reject_suggested_prompts` | Dismiss pending prompt suggestions. Requires OAuth. |
+| `update_recommendation` | Change a saved Pro recommendation’s status. |
+| `update_annotation` | Replace the date, label and optional category on a manual Pro chart annotation. |
+| `delete_annotation` | Delete a manual Pro chart annotation. |
+| `get_cited_url_content` | Read cached visible text for a cited URL on a Pro brand. |
+| `list_geo_audit_findings` | List saved page and site-wide findings from one GEO audit run. |
+| `compare_geo_audit_runs` | Compare scores and changed check statuses between two saved GEO audits. |
+| `get_answer` | Read one eligible saved answer with an optional short excerpt. |
+| `get_declined_answers` | Summarize attempted and declined answers in a brand’s plan history window. |
+| `list_url_lists` | List saved URL lists for a Pro brand. |
+| `get_mentions_by_citing_domain` | List saved answers and their mentions for a citing hostname or HTTP(S) URL, matched by exact normalized hostname. Requires Pro. |
+| `get_top_sources` | Rank cited domains by the share of eligible saved answers citing them, with distinct URL counts, top engines and the answer window. Requires Pro. |
+| `get_ai_model_position_distribution` | Return Models position buckets by engine and the window covered by the eligible saved answers. |
+| `get_ai_overview_results` | List eligible saved Google AI Overview checks and whether an overview was shown. Requires Pro. |
+| `list_locales` | List supported countries and languages from the tracked-prompt market catalog. |
 
 `brand_id` arguments accept a brand ID, exact name, or domain.
 
@@ -102,4 +142,4 @@ The `check_prompt` tool accepts an active tracked prompt and its exact brand nam
 
 ## Marketplace listings
 
-`lhm.plugin.json` is the LobeHub Market manifest for 1Alexander. After a tool change, regenerate it with `lhm plugin init --url https://1alexander.ai/watchfire/api/mcp` and publish it with `lhm plugin update`.
+`lhm.plugin.json` is the LobeHub Market manifest for 1Alexander. After a tool change, regenerate it with `lhm plugin init --url https://1alexander.ai/watchfire/mcp` and publish it with `lhm plugin update`.
