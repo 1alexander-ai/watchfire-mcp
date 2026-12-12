@@ -6,7 +6,8 @@ This repository is the public listing and install docs for the hosted server. It
 
 ## Connect with OAuth
 
-- **Endpoint:** `https://1alexander.ai/watchfire/api/mcp`
+- **Endpoint:** `https://1alexander.ai/watchfire/mcp`
+- **Alias:** `https://1alexander.ai/watchfire/api/mcp` stays live and works the same way. Older `/ai-visibility-tracker` URLs keep working: pages such as `/ai-visibility-tracker/mcp` redirect to the Watchfire URLs, and the old `/ai-visibility-tracker/api/mcp` endpoint still answers directly.
 - **Transport:** remote, stateless Streamable HTTP. Send JSON-RPC with `POST`. This is not a stdio server.
 - **Authentication:** OAuth 2.1 with dynamic client registration. Sign in to 1Alexander with your email code, choose a workspace, and approve access.
 
@@ -39,7 +40,7 @@ Copy the server entry from the repository’s [`.mcp.json`](.mcp.json) into `~/.
   "mcpServers": {
     "watchfire": {
       "type": "http",
-      "url": "https://1alexander.ai/watchfire/api/mcp"
+      "url": "https://1alexander.ai/watchfire/mcp"
     }
   }
 }
@@ -53,7 +54,7 @@ Add a remote MCP server using Streamable HTTP and the server URL above. Choose O
 {
   "mcpServers": {
     "1Alexander": {
-      "url": "https://1alexander.ai/watchfire/api/mcp",
+      "url": "https://1alexander.ai/watchfire/mcp",
       "headers": {
         "Authorization": "Bearer ${env:WATCHFIRE_MCP_KEY}"
       }
@@ -64,7 +65,9 @@ Add a remote MCP server using Streamable HTTP and the server URL above. Choose O
 
 ## Tools
 
-The server provides 17 tools. Access to `check_prompt`, `get_citations`, and `competitor_gap` depends on workspace eligibility.
+The server provides 57 tools. Access to `check_prompt`, `get_citations`, and `competitor_gap` depends on workspace eligibility, and some tools need a Pro workspace.
+
+### Core tools
 
 | Tool | What it does |
 | --- | --- |
@@ -88,6 +91,18 @@ The server provides 17 tools. Access to `check_prompt`, `get_citations`, and `co
 
 `brand_id` arguments accept a brand ID, exact name, or domain.
 
+### More tools
+
+- **Answers and sources:** `get_answer`, `list_answers`, `list_mentions`, `list_runs`, `get_declined_answers`, `list_source_domains`, `list_source_urls`, `get_top_sources`, `get_mentions_by_citing_domain`, `list_fan_outs`
+- **Competitors:** `get_competitor`
+- **Trends and engines:** `get_metrics_over_time`, `get_ai_model_position_distribution`, `get_ai_overview_results`, `list_locales`
+- **Annotations and tags:** `list_annotations`, `create_annotation`, `update_annotation`, `delete_annotation`, `list_tags`, `update_prompt_tags`
+- **Suggestions and recommendations:** `list_suggested_prompts`, `accept_suggested_prompts`, `reject_suggested_prompts`, `list_recommendations`, `get_recommendation`, `update_recommendation`
+- **Cited URLs:** `get_cited_url_details`, `list_cited_url_occurrences`, `get_cited_url_content`, `list_url_lists`
+- **GEO audits:** `list_geo_audits`, `get_geo_audit`, `list_geo_audit_findings`, `compare_geo_audit_runs`
+- **Workspace:** `list_team_members`, `list_team_invitations`, `list_webhooks`, `list_local_businesses`, `get_csv_export`
+
+
 ### Can I run a live check?
 
 The `check_prompt` tool accepts an active tracked prompt and its exact brand name for ChatGPT re-runs. Requests default to paused. When enabled, eligible verified workspaces can queue re-runs within shared workspace limits. The same prompt is deduplicated for ten minutes. The scheduler runs the checks within the existing spend limits.
@@ -102,4 +117,4 @@ The `check_prompt` tool accepts an active tracked prompt and its exact brand nam
 
 ## Marketplace listings
 
-`lhm.plugin.json` is the LobeHub Market manifest for 1Alexander. After a tool change, regenerate it with `lhm plugin init --url https://1alexander.ai/watchfire/api/mcp` and publish it with `lhm plugin update`.
+`lhm.plugin.json` is the LobeHub Market manifest for 1Alexander. After a tool change, regenerate it with `lhm plugin init --url https://1alexander.ai/watchfire/mcp` and publish it with `lhm plugin update`.

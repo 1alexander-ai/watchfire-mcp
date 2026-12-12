@@ -2,7 +2,7 @@
   "mcpServers": {
     "watchfire": {
       "type": "http",
-      "url": "https://1alexander.ai/watchfire/api/mcp"
+      "url": "https://1alexander.ai/watchfire/mcp"
     }
   }
 }
