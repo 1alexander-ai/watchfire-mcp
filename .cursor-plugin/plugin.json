@@ -1,7 +1,7 @@
 {
   "name": "watchfire",
   "displayName": "Watchfire by 1Alexander",
-  "description": "Connect to the Watchfire by 1Alexander (One Alexander) remote MCP server to track brand mentions, citations, and competitor gaps across AI answers.",
+  "description": "Connect to the Watchfire by 1Alexander remote MCP server to track brand mentions, citations, and competitor gaps across AI answers.",
   "version": "1.0.0",
   "author": { "name": "1Alexander", "email": "support@1alexander.ai", "url": "https://1alexander.ai" },
   "homepage": "https://1alexander.ai/watchfire/mcp",
