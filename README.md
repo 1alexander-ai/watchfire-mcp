@@ -65,7 +65,7 @@ Add a remote MCP server using Streamable HTTP and the server URL above. Choose O
 
 ## Tools
 
-The server provides 57 tools. Access to `check_prompt`, `get_citations`, and `competitor_gap` depends on workspace eligibility, and some tools need a Pro workspace.
+The server provides 64 tools. Access to `check_prompt`, `get_citations`, and `competitor_gap` depends on workspace eligibility, and some tools need a Pro workspace.
 
 ### Core tools
 
@@ -78,7 +78,9 @@ The server provides 57 tools. Access to `check_prompt`, `get_citations`, and `co
 | `update_brand` | Update a workspace brand by ID, name or domain. |
 | `list_prompts` | List tracked prompts, optionally for one brand. Inactive prompts count toward plan capacity. |
 | `add_prompt` | Add a tracked prompt (commercial by default). Use type `branded` for a question that names the brand. |
-| `update_prompts` | Pause, resume or delete prompts. Delete requires `confirm: true`; otherwise the tool returns a preview. Paused prompts still use capacity; deleted prompts free it. |
+| `update_prompts` | Pause, resume or archive prompts. Archiving requires `confirm: true`; otherwise the tool returns a preview. Paused prompts still use capacity; archived prompts free it and keep their history. |
+| `list_archived_prompts` | List archived prompts and their archive dates. |
+| `restore_prompts` | Restore archived prompts as paused. Each restored prompt uses capacity. |
 | `suggest_prompts` | Generate suggestions from templates without calling a model or saving prompts. Adapt them and confirm wording before `add_prompt`. |
 | `get_prompt_answers` | Read stored answers, named brands and citations. Default `detail` is `compact`. This tool reads from saved results. |
 | `get_visibility` | Summarize unbranded visibility and brand knowledge from saved weekly results. |
@@ -96,6 +98,8 @@ The server provides 57 tools. Access to `check_prompt`, `get_citations`, and `co
 - **Answers and sources:** `get_answer`, `list_answers`, `list_mentions`, `list_runs`, `get_declined_answers`, `list_source_domains`, `list_source_urls`, `get_top_sources`, `get_mentions_by_citing_domain`, `list_fan_outs`
 - **Competitors:** `get_competitor`
 - **Trends and engines:** `get_metrics_over_time`, `get_ai_model_position_distribution`, `get_ai_overview_results`, `list_locales`
+- **Actions:** `list_actions`, `create_action`, `update_action`
+- **Goals and page changes (Pro):** `list_goals`, `list_page_changes`
 - **Annotations and tags:** `list_annotations`, `create_annotation`, `update_annotation`, `delete_annotation`, `list_tags`, `update_prompt_tags`
 - **Suggestions and recommendations:** `list_suggested_prompts`, `accept_suggested_prompts`, `reject_suggested_prompts`, `list_recommendations`, `get_recommendation`, `update_recommendation`
 - **Cited URLs:** `get_cited_url_details`, `list_cited_url_occurrences`, `get_cited_url_content`, `list_url_lists`
