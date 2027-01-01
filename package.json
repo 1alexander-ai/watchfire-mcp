@@ -1,0 +1,41 @@
+{
+  "name": "watchfire-mcp",
+  "version": "1.1.0",
+  "description": "CLI helper and stdio-to-HTTP bridge for the Watchfire by 1Alexander hosted MCP server (AI search visibility, brand mentions, and citations).",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "watchfire",
+    "1alexander",
+    "aeo",
+    "geo",
+    "ai-visibility",
+    "ai-search",
+    "chatgpt",
+    "perplexity"
+  ],
+  "homepage": "https://1alexander.ai/watchfire/mcp",
+  "bugs": {
+    "url": "https://github.com/1alexander-ai/watchfire-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1alexander-ai/watchfire-mcp.git"
+  },
+  "license": "MIT",
+  "author": "1Alexander <hello@1alexander.ai> (https://1alexander.ai)",
+  "type": "module",
+  "bin": {
+    "watchfire-mcp": "./bin/watchfire-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    ".mcp.json"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
